@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block htmltitle %}
+  {% if config.extra and config.extra.browser_title %}
+    <title>{{ page.title }} - {{ config.extra.browser_title }}</title>
+  {% elif page and page.title and page.is_homepage %}
+    <title>{{ page.title }} - {{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if config.extra and config.extra.nav_brand %}
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var brand = {{ config.extra.nav_brand|tojson }};
+
+      var navTitle = document.querySelector(".md-nav--primary .md-nav__title");
+      if (navTitle) {
+        var textNodes = Array.prototype.filter.call(navTitle.childNodes, function (node) {
+          return node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0;
+        });
+        if (textNodes.length > 0) {
+          textNodes[textNodes.length - 1].textContent = " " + brand;
+        }
+      }
+
+      var headerBrand = document.querySelector(".md-header__topic .md-ellipsis");
+      if (headerBrand) {
+        headerBrand.textContent = brand;
+      }
+    });
+  </script>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+[project]
+site_name = "VPNLess"
+site_description = "VPNless family friendly reverse proxy for self hosters"
+site_author = "VPNless Team"
+dev_addr = "0.0.0.0:8000"
+copyright = "Copyright &copy; May 10, 2025 VPNless"
+extra_css = ["stylesheets/extra.css"]
+nav = [
+  { "Home" = "index.md" },
+]
+
+[project.theme]
+variant = "classic"
+language = "en"
+logo = "assets/vpnless-icon.svg"
+custom_dir = "overrides"
+features = [
+    "navigation.instant",
+    "navigation.sections",
+    "search.highlight",
+]
+
+[project.extra]
+nav_brand = "VPNLess"
+browser_title = "VPNless: family friendly reverse proxy for self hosters/docker."
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "blue grey"
+accent = "cyan"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "blue grey"
+accent = "cyan"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
